@@ -305,7 +305,7 @@ impl TextureFields {
         desc.height = d.height;
         desc.depth = d.depth;
         desc.mipmap_level_count = d.mipmap_level_count;
-        desc.sample_count = d.sample_count;
+        desc.sample_count = crate::gpu::sample_promotion::promoted(d.sample_count);
         desc.array_length = d.array_length;
         let (usage, private_usage) = usage_set(d.usage);
         desc.usage = usage;
@@ -1066,7 +1066,7 @@ impl RenderPassDescriptor<VulkanPlatform> for VulkanRenderPassDescriptor {
             d.render_target_height = v;
         }
         if let Some(v) = set.default_raster_sample_count {
-            d.default_raster_sample_count = v;
+            d.default_raster_sample_count = crate::gpu::sample_promotion::promoted(v);
         }
         // `setDefaultColorSampleCount:` (SPI) is kept nowhere: on this host it changes nothing a
         // pass shows, with attachments or without (`mutgap_dec_render_default_color_samples`).

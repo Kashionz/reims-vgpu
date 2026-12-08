@@ -569,7 +569,11 @@ pub(crate) fn new_render_pipeline_state_full(
     }
     d.depth_format = optional_format(sel, desc.depth_pixel_format);
     d.stencil_format = optional_format(sel, desc.stencil_pixel_format);
-    d.raster_sample_count = count(sel, "raster sample count", desc.raster_sample_count);
+    d.raster_sample_count = crate::gpu::sample_promotion::promoted_u32(count(
+        sel,
+        "raster sample count",
+        desc.raster_sample_count,
+    ));
     d.alpha_to_coverage = desc.alpha_to_coverage;
     d.alpha_to_one = desc.alpha_to_one;
     d.rasterization_enabled = desc.rasterization_enabled;
@@ -659,7 +663,11 @@ pub(crate) fn new_mesh_render_pipeline_state_full(
     }
     d.depth_format = optional_format(sel, desc.depth_pixel_format);
     d.stencil_format = optional_format(sel, desc.stencil_pixel_format);
-    d.raster_sample_count = count(sel, "raster sample count", desc.raster_sample_count);
+    d.raster_sample_count = crate::gpu::sample_promotion::promoted_u32(count(
+        sel,
+        "raster sample count",
+        desc.raster_sample_count,
+    ));
     d.alpha_to_coverage = desc.alpha_to_coverage;
     d.alpha_to_one = desc.alpha_to_one;
     d.rasterization_enabled = desc.rasterization_enabled;

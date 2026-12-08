@@ -1394,7 +1394,7 @@ pub fn render(
     desc.color_attachments = colors.map(|c| format(c.pixel_format).map(|_| c));
     desc.depth_format = format(depth);
     desc.stencil_format = format(stencil);
-    desc.raster_sample_count = samples;
+    desc.raster_sample_count = crate::gpu::sample_promotion::promoted_u32(samples);
     desc.alpha_to_coverage = alpha_to_coverage;
     desc.alpha_to_one = alpha_to_one;
     desc.rasterization_enabled = rasterization;
@@ -1486,7 +1486,7 @@ pub fn tile(
     });
     let mut desc = TileRenderPipelineDescriptor::new(function);
     desc.color_attachment_formats = formats.map(|f| (f != PixelFormat::Invalid).then_some(f));
-    desc.raster_sample_count = samples;
+    desc.raster_sample_count = crate::gpu::sample_promotion::promoted_u32(samples);
     desc.threadgroup_size_matches_tile_size = matches_tile;
     desc.max_total_threads_per_threadgroup = (max_threads != 0).then_some(max_threads);
     desc.buffers = buffers;

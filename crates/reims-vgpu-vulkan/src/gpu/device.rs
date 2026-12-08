@@ -323,6 +323,7 @@ pub fn adopt(raw: rt::Device) -> VulkanDevice {
     }
     metal_space::count_sampler_ids(&raw);
     crate::answer::native::device_made(raw.properties());
+    crate::gpu::sample_promotion::learn(raw.properties());
     #[cfg(target_os = "linux")]
     crate::os::learn_view_imports(&raw);
     #[cfg(not(test))]
